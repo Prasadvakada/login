@@ -1,0 +1,103 @@
+<mvc:View id="mainView"
+    controllerName="com.sap.login.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap">
+    
+    <App id="myApp">
+        <Page id="loginPage" showHeader="false">
+            <content>
+                <FlexBox id="loginFlex" alignItems="Center" justifyContent="Center" height="100%" direction="Column">
+                    <VBox id="loginCard" width="350px" 
+                          class="sapUiContentPadding sapUiWhiteBackground myLoginCard">
+                        
+                        <Avatar id="loginLogo" src="sap-icon://factory" displaySize="L" class="sapUiSmallMarginBottom" />
+                        <Title id="loginTitle" text="PLANT OPERATIONS" titleStyle="H2" />
+                        
+                        <Label id="userLabel" text="Employee ID" labelFor="userInput" class="sapUiSmallMarginTop" />
+                        <Input id="userInput" placeholder="BP-HYD-9928" />
+                        
+                        <Label id="passLabel" text="Password" labelFor="passInput" class="sapUiSmallMarginTop" />
+                        <Input id="passInput" type="Password" />
+                        
+                        <Button id="loginButton" text="Sign In" type="Emphasized" width="100%" 
+                                press="onLoginPress" class="sapUiSmallMarginTop" />
+                    </VBox>
+                </FlexBox>
+            </content>
+        </Page>
+
+        <Page id="detailsPage" title="Plant Operations Cockpit" showNavButton="true" navButtonPress="onLogout">
+            <content>
+                <uxap:ObjectPageLayout id="objectPageLayout" showTitleInHeaderContent="false">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageHeader id="headerTitle" 
+                                              objectTitle="ID: BP-HYD-9928" 
+                                              objectSubtitle="Maintenance Technician | Section A">
+                            <uxap:actions>
+                                <Button id="btnSync" icon="sap-icon://refresh" text="Sync" type="Transparent" />
+                                <Button id="logoutButtonHeader" text="Logout" type="Transparent" press="onLogout" icon="sap-icon://log" />
+                            </uxap:actions>
+                        </uxap:ObjectPageHeader>
+                    </uxap:headerTitle>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="sectionWork" title="Current Assignments">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="subSectionWork" title="Tasks Overview">
+                                    <FlexBox id="tileContainer" wrap="Wrap" class="sapUiSmallMargin">
+                                        
+                                        <GenericTile id="tileOrders" header="Work Orders" press="onTilePress" class="sapUiTinyMargin">
+                                            <TileContent id="tc1" footer="New Orders">
+                                                <NumericContent id="nc1" value="12" valueColor="Critical" icon="sap-icon://order-status" />
+                                            </TileContent>
+                                        </GenericTile>
+
+                                        <GenericTile id="tileMaint" header="Maintenance" press="onTilePress" class="sapUiTinyMargin">
+                                            <TileContent id="tc2" footer="Overdue">
+                                                <NumericContent id="nc2" value="08" valueColor="Error" icon="sap-icon://tools-opportunity" />
+                                            </TileContent>
+                                        </GenericTile>
+
+                                        <GenericTile id="tileAssets" header="Active Assets" press="onTilePress" class="sapUiTinyMargin">
+                                            <TileContent id="tc3" footer="Operational">
+                                                <NumericContent id="nc3" value="45" valueColor="Good" icon="sap-icon://machine" />
+                                            </TileContent>
+                                        </GenericTile>
+
+                                    </FlexBox>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+            </content>
+        </Page>
+    </App>
+
+    <mvc:dependents>
+        <Dialog id="dataDialog" title="Plant Task Details" contentWidth="400px">
+            <content>
+                <Table id="sampleTable" items="{path: 'taskModel>/results'}">
+                    <columns>
+                        <Column id="colId"><Text id="txtColId" text="ID" /></Column>
+                        <Column id="colDesc"><Text id="txtColDesc" text="Description" /></Column>
+                        <Column id="colStatus"><Text id="txtColStatus" text="Status" /></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="cliItem">
+                            <cells>
+                                <Text id="cellId" text="{taskModel>id}" />
+                                <Text id="cellDesc" text="{taskModel>desc}" />
+                                <ObjectStatus id="cellStatus" text="{taskModel>status}" state="Warning" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </content>
+            <beginButton>
+                <Button id="btnCloseDialog" text="Close" press="onCloseDialog" />
+            </beginButton>
+        </Dialog>
+    </mvc:dependents>
+</mvc:View>
